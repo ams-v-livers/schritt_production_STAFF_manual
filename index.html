@@ -7,9 +7,26 @@
   <title>しゅりプロ | 運営資料室</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ee6328'/%3E%3Cpath d='M7 9h7l2 2 2-2h7v15h-7l-2 1-2-1H7z' fill='white'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./style.css">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <script src="./staff-config.js" defer></script>
+  <script src="./booth-tool.js" defer></script>
   <script src="./script.js" defer></script>
+  <script src="./portal.js" defer></script>
 </head>
 <body>
+  <section id="auth-view" class="auth-view">
+    <form id="auth-form" class="auth-card">
+      <span class="eyebrow">SCHRITT PRODUCTION / STAFF ONLY</span>
+      <h1>運営ポータル</h1>
+      <p>登録済みスタッフのアカウントでログインしてください。</p>
+      <label>メールアドレス<input id="auth-email" type="email" autocomplete="username" required></label>
+      <label>パスワード<input id="auth-password" type="password" autocomplete="current-password" required></label>
+      <button id="auth-submit" class="button primary" type="submit">ログイン</button>
+      <p id="auth-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+  <div id="staff-shell" hidden>
   <a class="skip-link" href="#main">本文へ移動</a>
 
   <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -63,7 +80,7 @@
       <span class="brand-mark">
         <svg class="icon" aria-hidden="true"><use href="#ico-book"></use></svg>
       </span>
-      <span><b>しゅりプロ</b><small>運営資料室</small></span>
+      <span><b>しゅりプロ</b><small>運営ポータル</small></span>
     </a>
 
     <button class="mobile-nav-close icon-button" id="nav-close" aria-label="メニューを閉じる">
@@ -95,15 +112,16 @@
         <span id="header-context"></span>
       </div>
 
-      <button class="button small secondary" data-action="export">
-        <svg class="icon" aria-hidden="true"><use href="#ico-download"></use></svg>
-        script.jsを書き出す
-      </button>
+      <div class="staff-controls">
+        <span id="staff-name"></span>
+        <label>表示モード<select id="staff-theme"><option value="system">端末設定</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label>
+        <button id="staff-logout" type="button" class="button small secondary">ログアウト</button>
+      </div>
     </header>
 
     <div class="changes-banner" id="changes-banner" role="status" hidden>
       <span id="changes-text"></span>
-      <button data-action="export">script.jsを書き出す</button>
+      
     </div>
 
     <main id="main" tabindex="-1">
@@ -129,7 +147,7 @@
     </div>
 
     <p id="editor-help" class="editor-help">
-      編集は画面に一時反映されます。完了後にscript.jsを書き出し、Gitの同名ファイルを差し替えてください。
+      保存すると共有データベースに反映されます。
     </p>
 
     <form id="editor-form">
@@ -222,7 +240,7 @@
 
         <p class="field-help">
           画像は1枚5MB、添付ファイルは1件10MBまで。
-          選択したデータは書き出すscript.jsに含まれます。
+          選択したデータは非公開ストレージに保存されます。
         </p>
       </section>
 
@@ -230,7 +248,7 @@
 
       <div class="dialog-actions">
         <button type="button" class="button secondary" id="editor-cancel">キャンセル</button>
-        <button type="submit" class="button primary" id="apply-edit">編集を反映</button>
+        <button type="submit" class="button primary" id="apply-edit">保存する</button>
       </div>
     </form>
   </dialog>
@@ -260,7 +278,7 @@
       </label>
 
       <p class="field-help">
-        Gitに置いた画像は ./images/ファイル名.png のように指定できます。
+        機密画像には公開URLではなくファイルアップロードを使用してください。
       </p>
 
       <p id="image-url-error" class="form-error" role="alert" hidden></p>
@@ -276,7 +294,7 @@
     <h2 id="delete-title">資料を削除しますか？</h2>
     <p id="delete-description"></p>
     <p class="field-help">
-      この編集内容をscript.jsに書き出すと、資料一覧から削除されます。
+      削除すると共有資料一覧から削除されます。
       外部の元資料は削除されません。
     </p>
 
@@ -287,5 +305,6 @@
   </dialog>
 
   <div class="toast" id="toast" role="status" hidden></div>
+  </div>
 </body>
 </html>
