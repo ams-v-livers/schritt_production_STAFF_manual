@@ -7,11 +7,11 @@
 | 編集したい内容 | 対象ファイル |
 | --- | --- |
 | サイト名・表示文言・画面構成 | index.html |
-| 全体カラー・背景・ライト/ダーク | style.css |
-| 対応PF・業務分類・サイドメニュー・資料画面 | script.js |
+| 全体カラー・背景・ライト/ダーク | staff-style.css |
+| 対応PF・業務分類・サイドメニュー・資料画面 | staff-library.js |
 | BOOTHの販売区分・マージン・計算式・デザイン | booth-tool.js |
 | Supabaseの公開接続情報 | staff-config.js |
-| ログイン・データ保存・個人設定 | portal.js |
+| ログイン・データ保存・個人設定 | staff-entry.js |
 | スタッフアカウントのサーバー処理 | supabase/functions/staff-admin/index.ts |
 | 初期DB・アクセス権限 | supabase/setup.sql |
 | 管理者パスワード変更手順 | supabase/ACCOUNT_SETUP.md |
@@ -30,3 +30,7 @@
 
 HTMLはHTMLコメント、CSSはブロックコメント、JavaScriptは行コメント、SQL/Python/YAMLは各言語のコメントを使用。
 番号 / 機能名 ▽ の形式で統一する。
+
+## 読み込み方式
+
+認証画面は staff-entry.js の ES Modules が staff-library.js の初期化関数を直接読み込みます。依存ファイルが揃うまではログインボタンを有効化しません。旧 script.js / portal.js / style.css は廃止しました。SQLの変更は不要です。

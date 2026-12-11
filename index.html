@@ -12,13 +12,10 @@
   <!-- =====================================================
        02 / スタイル・読み込みファイル ▽
   ====================================================== -->
-  <link rel="stylesheet" href="./style.css?v=20261212-r3">
+  <link rel="stylesheet" href="./staff-style.css">
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
-  <script src="./staff-config.js?v=20261212-r3" defer></script>
-  <script src="./booth-tool.js?v=20261212-r3" defer></script>
-  <script src="./script.js?v=20261212-r3" defer></script>
-  <script src="./portal.js?v=20261212-r3" defer></script>
+  <script type="module" src="./staff-entry.js" onerror="document.getElementById('auth-status').textContent='画面ファイルを読み込めませんでした。再読み込みしてください。'"></script>
 </head>
 <body>
   <!-- =====================================================
@@ -34,8 +31,8 @@
         <small>実際のメールアドレスは不要です。</small>
       </label>
       <label>パスワード<input id="auth-password" type="password" autocomplete="current-password" required></label>
-      <button id="auth-submit" class="button primary" type="submit">ログイン</button>
-      <p id="auth-status" role="status" aria-live="polite"></p>
+      <button id="auth-submit" class="button primary" type="submit" disabled>ログイン</button>
+      <p id="auth-status" role="status" aria-live="polite">画面を準備しています…</p>
     </form>
   </section>
   <!-- =====================================================

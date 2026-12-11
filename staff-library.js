@@ -1224,4 +1224,6 @@ function initOperationsSite(initialData) {
   render();
 }
 
-window.initStaffLibrary = documents => initOperationsSite({name:"しゅりプロ 運営ポータル",platforms:PLATFORMS,categories:CATEGORIES,documents});
+export function initStaffLibrary(documents) {
+  return initOperationsSite({name:"しゅりプロ 運営ポータル",platforms:PLATFORMS,categories:CATEGORIES,documents});
+}

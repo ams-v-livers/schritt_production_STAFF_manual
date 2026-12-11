@@ -1,3 +1,10 @@
+// =====================================================
+// 00 / 必須ファイルの読み込み（ES Modules） ▽
+// =====================================================
+import "./staff-config.js";
+import "./booth-tool.js";
+import { initStaffLibrary } from "./staff-library.js";
+
 (() => {
   "use strict";
   // =====================================================
@@ -287,11 +294,6 @@
   $("auth-form").addEventListener("submit", async e=> {
     e.preventDefault();
     if(started)return;
-    // 古いキャッシュや読み込み失敗で認証後に画面が停止することを防ぐ。
-    if(typeof window.initStaffLibrary !== "function") {
-      status("画面の更新が必要です。Ctrl + F5 で再読み込みしてください。（資料画面の読み込み失敗）");
-      return;
-    }
     started=true;
     $("auth-submit").disabled=true;
     let stage = "接続設定";
@@ -319,7 +321,7 @@
       $("staff-name").textContent=member.display_name;
       $("staff-admin-open").hidden=member.role!=="admin"||session.user.email!=="admin@schritt.local";
       applyTheme();
-      window.initStaffLibrary(documents);
+      initStaffLibrary(documents);
       $("auth-view").hidden=true;
       $("staff-shell").hidden=false;
       status("");
@@ -503,5 +505,10 @@
       staffSaveBusy=false;
     }
   });
-  if(!checkConfig())status("初期設定待ち：管理者がSupabaseの接続設定を行ってください。");
+  if (!checkConfig()) {
+    status("初期設定待ち：管理者がSupabaseの接続設定を行ってください。");
+  } else {
+    status("");
+    $("auth-submit").disabled = false;
+  }
 })();
