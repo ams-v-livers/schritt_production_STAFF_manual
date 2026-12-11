@@ -1,11 +1,17 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+  <!-- =====================================================
+       01 / 基本情報・ページタイトル ▽
+  ====================================================== -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="しゅりっとプロダクションのPF別運営資料。スカウト・招待・配信・退所の手順と既存資料をまとめます。">
   <title>しゅりプロ | 運営資料室</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ee6328'/%3E%3Cpath d='M7 9h7l2 2 2-2h7v15h-7l-2 1-2-1H7z' fill='white'/%3E%3C/svg%3E">
+  <!-- =====================================================
+       02 / スタイル・読み込みファイル ▽
+  ====================================================== -->
   <link rel="stylesheet" href="./style.css">
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
@@ -15,6 +21,9 @@
   <script src="./portal.js" defer></script>
 </head>
 <body>
+  <!-- =====================================================
+       03 / ログイン画面 ▽
+  ====================================================== -->
   <section id="auth-view" class="auth-view">
     <form id="auth-form" class="auth-card">
       <span class="eyebrow">SCHRITT PRODUCTION / STAFF ONLY</span>
@@ -26,9 +35,15 @@
       <p id="auth-status" role="status" aria-live="polite"></p>
     </form>
   </section>
+  <!-- =====================================================
+       04 / 認証後の運営ポータル ▽
+  ====================================================== -->
   <div id="staff-shell" hidden>
   <a class="skip-link" href="#main">本文へ移動</a>
 
+  <!-- =====================================================
+       05 / 共通アイコン ▽
+  ====================================================== -->
   <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="ico-book" viewBox="0 0 24 24">
       <path d="M12 5v15M3 4h5c2 0 4 1 4 3 0-2 2-3 4-3h5v15h-5c-2 0-4 1-4 2 0-1-2-2-4-2H3z"/>
@@ -75,6 +90,9 @@
 
   <div class="mobile-shade" id="mobile-shade" hidden></div>
 
+  <!-- =====================================================
+       06 / サイドメニュー ▽
+  ====================================================== -->
   <aside class="sidebar" id="sidebar" aria-label="資料のナビゲーション">
     <a class="brand" href="#library">
       <span class="brand-mark">
@@ -101,6 +119,9 @@
     <div class="sidebar-footer">しゅりっとプロダクション</div>
   </aside>
 
+  <!-- =====================================================
+       07 / メイン画面・テーマ設定 ▽
+  ====================================================== -->
   <div class="workspace">
     <header class="topbar">
       <div class="topbar-left">
@@ -137,6 +158,9 @@
     </footer>
   </div>
 
+  <!-- =====================================================
+       08 / 資料の登録・編集 ▽
+  ====================================================== -->
   <dialog id="editor" class="editor-dialog"
     aria-labelledby="editor-title" aria-describedby="editor-help">
 
@@ -254,6 +278,9 @@
     </form>
   </dialog>
 
+  <!-- =====================================================
+       09 / 画像の拡大表示 ▽
+  ====================================================== -->
   <dialog id="image-viewer" class="image-viewer" aria-labelledby="image-title">
     <div class="image-viewer-top">
       <h2 id="image-title">画像の拡大表示</h2>
@@ -263,6 +290,9 @@
     <p id="image-caption"></p>
   </dialog>
 
+  <!-- =====================================================
+       10 / 画像URLの登録 ▽
+  ====================================================== -->
   <dialog id="image-url-dialog" class="url-dialog" aria-labelledby="image-url-title">
     <form id="image-url-form">
       <h2 id="image-url-title">本文に画像を挿入</h2>
@@ -291,6 +321,9 @@
     </form>
   </dialog>
 
+  <!-- =====================================================
+       11 / 資料削除の確認 ▽
+  ====================================================== -->
   <dialog id="delete-dialog" class="url-dialog" aria-labelledby="delete-title">
     <h2 id="delete-title">資料を削除しますか？</h2>
     <p id="delete-description"></p>
@@ -305,6 +338,9 @@
     </div>
   </dialog>
 
+  <!-- =====================================================
+       12 / スタッフアカウント管理 ▽
+  ====================================================== -->
   <dialog id="staff-admin-dialog" class="editor-dialog" aria-labelledby="staff-admin-title">
   <div class="dialog-top"><h2 id="staff-admin-title">スタッフアカウント管理</h2><button type="button" class="button small secondary" id="staff-admin-close">閉じる</button></div>
   <p class="field-help">一般スタッフの新規登録・編集・利用停止ができます。管理者アカウントはここでは変更できません。</p>

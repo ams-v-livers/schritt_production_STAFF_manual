@@ -1,9 +1,15 @@
+# =====================================================
+# 管理者アカウント発行・パスワード変更 ▽
+# =====================================================
+# パスワードはEnvironment Secretsで管理する。
+
 name: 管理者アカウント発行・パスワード変更
 on:
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
+  # mainブランチからのみ実行可能
   rotate:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest

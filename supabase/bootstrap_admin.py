@@ -1,10 +1,13 @@
-"""Bootstrap or rotate the reserved administrator through a protected GitHub Action."""
+"""GitHub Actionsから管理者の初期発行・パスワード変更を行う。"""
 import json
 import os
 import re
 import urllib.request
 import urllib.error
 
+# =====================================================
+# 01 / GitHub Secretsから取得する接続設定 ▽
+# =====================================================
 url = os.environ["SUPABASE_URL"].rstrip("/")
 key = os.environ["SUPABASE_SERVICE_ROLE_KEY"]
 password = os.environ["STAFF_ADMIN_PASSWORD"]
@@ -16,6 +19,9 @@ if len(password) < 12 or len(password) > 128 or not re.search(r"[A-Za-z]", passw
 if not key:
     raise SystemExit("Missing server-side key")
 
+# =====================================================
+# 02 / Supabase API通信 ▽
+# =====================================================
 def request(path, method="GET", data=None):
     req = urllib.request.Request(url + path, data=None if data is None else json.dumps(data).encode(), method=method,
         headers={"apikey":key,"Authorization":"Bearer " + key,"Content-Type":"application/json","Prefer":"return=representation"})
@@ -26,6 +32,9 @@ def request(path, method="GET", data=None):
     except urllib.error.HTTPError as e:
         raise SystemExit("Supabase request failed, HTTP " + str(e.code)) from None
 
+# =====================================================
+# 03 / 管理者アカウントの検索・発行 ▽
+# =====================================================
 page=1
 matches=[]
 while True:
@@ -39,6 +48,9 @@ if matches:
     request("/auth/v1/admin/users/"+user["id"], "PUT", {"password":password,"email_confirm":True})
 else:
     user=request("/auth/v1/admin/users","POST",{"email":email,"password":password,"email_confirm":True})
+# =====================================================
+# 04 / 管理者の権限登録 ▽
+# =====================================================
 uid=user["id"]
 rows=request("/rest/v1/staff_members?user_id=eq."+uid+"&select=user_id")
 if rows:

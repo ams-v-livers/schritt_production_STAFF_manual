@@ -1,5 +1,8 @@
 /* しゅりプロ 運営ポータル / 認証後に共有資料を読み込む */
 
+// =====================================================
+// 01 / 対応プラットフォーム・業務分類 ▽
+// =====================================================
 const PLATFORMS = ["TikTok LIVE", "IRIAM", "ミラティブ", "共通"];
 
 const CATEGORIES = [
@@ -35,6 +38,9 @@ const CATEGORIES = [
   }
 ];
 
+// =====================================================
+// 02 / 資料管理の初期化 ▽
+// =====================================================
 function initOperationsSite(initialData) {
   "use strict";
 
@@ -65,6 +71,9 @@ function initOperationsSite(initialData) {
   let uploadBusy = false;
   let toastTimer;
 
+  // =====================================================
+  // 03 / 共通処理・安全なURLの判定 ▽
+  // =====================================================
   const esc = value => String(value ?? "").replace(/[&<>"']/g, character => ({
     "&": "&amp;",
     "<": "&lt;",
@@ -134,6 +143,9 @@ function initOperationsSite(initialData) {
     return "";
   };
 
+  // =====================================================
+  // 04 / ページ遷移・ルーティング ▽
+  // =====================================================
   function listHref(pf = "all", cat = "all", kind = "all") {
     const params = new URLSearchParams();
 
@@ -198,6 +210,9 @@ function initOperationsSite(initialData) {
     return `<span class="pf-tag ${classNames[platform] || "common"}">${esc(platform)}</span>`;
   }
 
+  // =====================================================
+  // 05 / サイドメニュー ▽
+  // =====================================================
   function renderNav(currentRoute) {
     const currentDocument = currentRoute.type === "doc"
       ? data.documents.find(documentData => documentData.id === currentRoute.id)
@@ -244,6 +259,9 @@ function initOperationsSite(initialData) {
     `;
   }
 
+  // =====================================================
+  // 06 / 資料一覧の表示 ▽
+  // =====================================================
   function renderLibrary(currentRoute) {
     lastListHash = listHref(currentRoute.pf, currentRoute.cat, currentRoute.kind);
 
@@ -413,6 +431,9 @@ function initOperationsSite(initialData) {
     `;
   }
 
+  // =====================================================
+  // 07 / 資料本文・画像・リンクの表示 ▽
+  // =====================================================
   function richText(text) {
     return esc(text).replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
   }
@@ -529,6 +550,9 @@ function initOperationsSite(initialData) {
       </a>`;
   }
 
+  // =====================================================
+  // 08 / 資料詳細画面 ▽
+  // =====================================================
   function renderDocument(currentRoute) {
     const documentData = data.documents.find(item => item.id === currentRoute.id);
 
@@ -666,6 +690,9 @@ function initOperationsSite(initialData) {
     `;
   }
 
+  // =====================================================
+  // 09 / 画面の切替・業務ツール ▽
+  // =====================================================
   function render(focus = false) {
     if (location.hash === "#main") {
       main.focus();
@@ -740,6 +767,9 @@ function initOperationsSite(initialData) {
     render(true);
   });
 
+  // =====================================================
+  // 10 / 資料編集フォーム ▽
+  // =====================================================
   function renderEditorLinks() {
     $("editor-links").innerHTML = editLinks.map((link, index) => `
       <div class="link-input-row" data-link-index="${index}">
@@ -870,6 +900,9 @@ function initOperationsSite(initialData) {
     if (uploadBusy) event.preventDefault();
   });
 
+  // =====================================================
+  // 11 / 画像・ファイルの登録 ▽
+  // =====================================================
   function setUploadBusy(on) {
     uploadBusy = on;
     $("apply-edit").disabled = on;
@@ -1039,6 +1072,9 @@ function initOperationsSite(initialData) {
     }
   });
 
+  // =====================================================
+  // 12 / 資料の保存 ▽
+  // =====================================================
   $("editor-form").addEventListener("submit", async event => {
     event.preventDefault();
     if (uploadBusy) return;
@@ -1092,6 +1128,9 @@ function initOperationsSite(initialData) {
     }
   });
 
+  // =====================================================
+  // 13 / 操作ボタン・画像表示・削除 ▽
+  // =====================================================
   document.addEventListener("click", event => {
     const target = event.target.closest("[data-action]");
     if (!target) return;

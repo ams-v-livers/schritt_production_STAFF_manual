@@ -1,5 +1,8 @@
--- Run in a NEW dedicated Supabase project, before deploying the portal.
+-- 新規の運営ポータル専用Supabaseで公開前に実行する。
 begin;
+-- =====================================================
+-- 01 / スタッフ・個人設定・資料テーブル ▽
+-- =====================================================
 create table if not exists public.staff_members (
   user_id uuid primary key references auth.users(id) on delete cascade,
   display_name text not null check (char_length(display_name) between 1 and 100),
@@ -16,6 +19,9 @@ create table if not exists public.staff_documents (
   payload jsonb not null check (jsonb_typeof(payload) = 'object' and payload->>'id' = id and octet_length(payload::text) <= 2000000),
   revision integer not null default 1 check (revision > 0)
 );
+-- =====================================================
+-- 02 / アクセス権限・RLS設定 ▽
+-- =====================================================
 alter table public.staff_members enable row level security;
 alter table public.staff_preferences enable row level security;
 alter table public.staff_documents enable row level security;
@@ -40,6 +46,9 @@ create policy staff_preferences_own_update on public.staff_preferences for updat
 create policy staff_documents_members on public.staff_documents for all to authenticated
   using ((select public.staff_is_member())) with check ((select public.staff_is_member()));
 
+-- =====================================================
+-- 03 / 非公開ストレージ設定 ▽
+-- =====================================================
 insert into storage.buckets (id,name,public,file_size_limit)
 values ('staff-files','staff-files',false,10485760)
 on conflict (id) do update set public=false,file_size_limit=10485760;
