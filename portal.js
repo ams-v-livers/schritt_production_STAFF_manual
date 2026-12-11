@@ -287,6 +287,11 @@
   $("auth-form").addEventListener("submit", async e=> {
     e.preventDefault();
     if(started)return;
+    // 古いキャッシュや読み込み失敗で認証後に画面が停止することを防ぐ。
+    if(typeof window.initStaffLibrary !== "function") {
+      status("画面の更新が必要です。Ctrl + F5 で再読み込みしてください。（資料画面の読み込み失敗）");
+      return;
+    }
     started=true;
     $("auth-submit").disabled=true;
     let stage = "接続設定";
@@ -317,6 +322,7 @@
       window.initStaffLibrary(documents);
       $("auth-view").hidden=true;
       $("staff-shell").hidden=false;
+      status("");
       setInterval(async()=> {
         try {
           await confirmMember();
