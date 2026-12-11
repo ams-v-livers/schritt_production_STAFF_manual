@@ -114,6 +114,7 @@
 
       <div class="staff-controls">
         <span id="staff-name"></span>
+        <button id="staff-admin-open" type="button" class="button small secondary" hidden>スタッフ管理</button>
         <label>表示モード<select id="staff-theme"><option value="system">端末設定</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label>
         <button id="staff-logout" type="button" class="button small secondary">ログアウト</button>
       </div>
@@ -304,6 +305,21 @@
     </div>
   </dialog>
 
+  <dialog id="staff-admin-dialog" class="editor-dialog" aria-labelledby="staff-admin-title">
+  <div class="dialog-top"><h2 id="staff-admin-title">スタッフアカウント管理</h2><button type="button" class="button small secondary" id="staff-admin-close">閉じる</button></div>
+  <p class="field-help">一般スタッフの新規登録・編集・利用停止ができます。管理者アカウントはここでは変更できません。</p>
+  <div id="staff-admin-list"></div>
+  <form id="staff-admin-form">
+    <h3 id="staff-admin-form-title">新規スタッフ</h3>
+    <label>表示名<input id="staff-admin-name" required maxlength="100"></label>
+    <label>ログインID<input id="staff-admin-email" type="email" placeholder="name@schritt.local" required maxlength="80"></label>
+    <label>パスワード<input id="staff-admin-password" type="password" autocomplete="new-password" minlength="12" maxlength="128"></label>
+    <p class="field-help">英字・数字を含む12文字以上。編集時は空欄で現状維持。</p>
+    <label>利用状態<select id="staff-admin-enabled"><option value="true">有効</option><option value="false">停止</option></select></label>
+    <p id="staff-admin-status" role="status" aria-live="polite"></p>
+    <div class="dialog-actions"><button type="button" id="staff-admin-new" class="button secondary">新規登録に切替</button><button id="staff-admin-save" type="submit" class="button primary">保存</button></div>
+  </form>
+</dialog>
   <div class="toast" id="toast" role="status" hidden></div>
   </div>
 </body>
