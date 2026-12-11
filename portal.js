@@ -83,7 +83,11 @@
       let e={};
       try {
         e=await res.json();
-      }catch{}throw new Error(e.msg||e.message||e.error_description||"通信エラー "+res.status);
+      } catch {}
+      const error = new Error(e.msg || e.message || e.error_description || "通信エラー " + res.status);
+      error.code = e.error_code || e.code || "";
+      error.httpStatus = res.status;
+      throw error;
     }
     if(binary)return res.blob();
     const t=await res.text();
@@ -285,9 +289,11 @@
     if(started)return;
     started=true;
     $("auth-submit").disabled=true;
+    let stage = "接続設定";
     status("認証しています…");
     try {
       if(!checkConfig())throw new Error("管理者によるSupabase接続設定が必要です。");
+      stage = "ID・パスワード認証";
       setSession(await request("/auth/v1/token?grant_type=password", {
         method:"POST",
         auth:false,
@@ -297,10 +303,14 @@
         }
       }));
       $("auth-password").value="";
+      stage = "スタッフ権限確認";
       member=await confirmMember();
+      stage = "個人設定の取得";
       const pref=await rest("staff_preferences", "?select=theme&"+eq("user_id", member.user_id));
       theme=["light", "dark", "system"].includes(pref?.[0]?.theme)?pref[0].theme:"system";
+      stage = "資料データの取得";
       const documents=await loadDocs();
+      stage = "画面の初期化";
       $("staff-name").textContent=member.display_name;
       $("staff-admin-open").hidden=member.role!=="admin"||session.user.email!=="admin@schritt.local";
       applyTheme();
@@ -317,7 +327,12 @@
     }catch(e) {
       session=null;
       member=null;
-      status(errMsg(e));
+      const detail = e.code === "invalid_credentials"
+        ? "ログインIDまたはパスワードが一致しません。"
+        : e.code === "email_not_confirmed"
+          ? "アカウントが確認済みになっていません。"
+          : errMsg(e);
+      status("ログイン失敗 / " + stage + "：" + detail);
       started=false;
       $("auth-submit").disabled=false;
       $("auth-password").value="";
