@@ -3,8 +3,10 @@ begin;
 create table if not exists public.staff_members (
   user_id uuid primary key references auth.users(id) on delete cascade,
   display_name text not null check (char_length(display_name) between 1 and 100),
-  enabled boolean not null default true
+  enabled boolean not null default true,
+  role text not null default 'staff' check (role in ('staff','admin'))
 );
+alter table public.staff_members add column if not exists role text not null default 'staff' check (role in ('staff','admin'));
 create table if not exists public.staff_preferences (
   user_id uuid primary key references public.staff_members(user_id) on delete cascade,
   theme text not null default 'system' check (theme in ('light','dark','system'))
@@ -48,7 +50,7 @@ create policy staff_files_insert on storage.objects for insert to authenticated
 -- No public access, no browser-side deletion or overwrite. Admin handles orphan cleanup.
 commit;
 
--- Create each user via Authentication > Users. Disable public signup in Auth settings.
+-- Disable public signup in Auth settings. Bootstrap admin using the GitHub Actions workflow; use the site for staff accounts.
 -- Then grant that specific UUID access in SQL Editor (replace placeholders first):
 -- insert into public.staff_members(user_id,display_name) values ('AUTH_USER_UUID','スタッフ名');
 -- Revoke access: update public.staff_members set enabled=false where user_id='AUTH_USER_UUID';
