@@ -33,7 +33,7 @@ async function refresh(){
 const rest=(table,query="",opts={})=>request("/rest/v1/"+table+query,opts);
 const eq=(field,v)=>field+"=eq."+encodeURIComponent(v);
 async function confirmMember(){
-  const rows=await rest("staff_members","?select=user_id,display_name,enabled&"+eq("user_id",session.user.id));
+  const rows=await rest("staff_members","?select=user_id,display_name,enabled,role&"+eq("user_id",session.user.id));
   if(!rows?.length||!rows[0].enabled)throw new Error("このアカウントに運営資料室の利用権限がありません。");
   return rows[0];
 }
@@ -123,6 +123,7 @@ $("auth-form").addEventListener("submit",async e=>{
     theme=["light","dark","system"].includes(pref?.[0]?.theme)?pref[0].theme:"system";
     const documents=await loadDocs();
     $("staff-name").textContent=member.display_name;
+    $("staff-admin-open").hidden=member.role!=="admin"||session.user.email!=="admin@schritt.local";
     applyTheme();
     window.initStaffLibrary(documents);
     $("auth-view").hidden=true;$("staff-shell").hidden=false;
@@ -141,5 +142,56 @@ $("staff-logout").addEventListener("click",async()=>{
   try{await request("/auth/v1/logout",{method:"POST"});}catch{}
   session=null;location.reload();
 });
+
+let selectedStaff=null;
+let staffListBusy=false;
+let staffSaveBusy=false;
+const adminCall=(body)=>request("/functions/v1/staff-admin",{method:"POST",body});
+function adminStatus(s){$("staff-admin-status").textContent=s;}
+function selectStaff(row){
+  selectedStaff=row?.user_id||null;
+  $("staff-admin-form-title").textContent=row?"スタッフ情報を編集":"新規スタッフ";
+  $("staff-admin-name").value=row?.display_name||"";
+  $("staff-admin-email").value=row?.email||"";
+  $("staff-admin-password").value="";
+  $("staff-admin-password").required=!row;
+  $("staff-admin-enabled").value=String(row?.enabled??true);
+  $("staff-admin-enabled").disabled=!row;
+}
+async function staffList(){
+  if(staffListBusy)return;staffListBusy=true;
+  try{
+    const r=await adminCall({action:"list"});
+    const rows=r.members.map(m=>{
+      const wrap=document.createElement("div");wrap.className="attachment-edit";
+      const desc=document.createElement("span"), title=document.createElement("b"), detail=document.createElement("small");
+      title.textContent=m.display_name;detail.textContent=m.email+" / "+(m.enabled?"有効":"停止")+(m.role==="admin"?" / 管理者":"");
+      desc.append(title,detail);wrap.append(desc);
+      if(m.role!=="admin"&&m.email!=="admin@schritt.local"){
+        const btn=document.createElement("button");btn.type="button";btn.className="button small secondary";btn.textContent="編集";
+        btn.addEventListener("click",()=>{if(!staffSaveBusy){selectStaff(m);adminStatus("");}});wrap.append(btn);
+      }
+      return wrap;
+    });
+    $("staff-admin-list").replaceChildren(...rows);
+  }finally{staffListBusy=false;}
+}
+$("staff-admin-open").addEventListener("click",async()=>{
+  if(member?.role!=="admin")return;
+  selectStaff(null);adminStatus("読み込んでいます…");$("staff-admin-dialog").showModal();
+  try{await staffList();adminStatus("");}catch(e){adminStatus(errMsg(e));}
+});
+$("staff-admin-close").addEventListener("click",()=>{if(!staffSaveBusy){$("staff-admin-password").value="";$("staff-admin-dialog").close();}});
+$("staff-admin-dialog").addEventListener("cancel",e=>{if(staffSaveBusy)e.preventDefault();else $("staff-admin-password").value="";});
+$("staff-admin-new").addEventListener("click",()=>{if(!staffSaveBusy){selectStaff(null);adminStatus("");}});
+$("staff-admin-form").addEventListener("submit",async e=>{
+  e.preventDefault();if(staffSaveBusy)return;staffSaveBusy=true;
+  const btn=$("staff-admin-save");btn.disabled=true;adminStatus("保存中…");
+  const payload={action:selectedStaff?"update":"create",user_id:selectedStaff,display_name:$("staff-admin-name").value,email:$("staff-admin-email").value,password:$("staff-admin-password").value,enabled:$("staff-admin-enabled").value==="true"};
+  try{await adminCall(payload);selectStaff(null);adminStatus("保存しました。");await staffList();}
+  catch(e){adminStatus(errMsg(e));}
+  finally{$("staff-admin-password").value="";btn.disabled=false;staffSaveBusy=false;}
+});
+
 if(!checkConfig())status("初期設定待ち：管理者がSupabaseの接続設定を行ってください。");
 })();
