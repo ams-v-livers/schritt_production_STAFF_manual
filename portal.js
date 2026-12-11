@@ -17,6 +17,16 @@
   pendingFiles=new Map();
   const media=matchMedia("(prefers-color-scheme: dark)");
   const errMsg=e=>e?.message||"通信に失敗しました。";
+  // ログインIDを内部認証用アドレスへ変換する。
+  // 既存の @schritt.local 付きIDも使用可能。
+  function normalizeLoginId(value) {
+    const id = String(value ?? "").trim().toLowerCase().replace(/@schritt\.local$/, "");
+    if (!/^[a-z0-9][a-z0-9._-]{0,63}$/.test(id)) {
+      throw new Error("ログインIDは英数字で始め、英数字・._- の64文字以内で入力してください。");
+    }
+    return id + "@schritt.local";
+  }
+
   function status(s) {
     $("auth-status").textContent=s;
   }
@@ -282,7 +292,7 @@
         method:"POST",
         auth:false,
         body: {
-          email:$("auth-email").value.trim(),
+          email:normalizeLoginId($("auth-email").value),
           password:$("auth-password").value
         }
       }));
@@ -367,7 +377,7 @@
     selectedStaff=row?.user_id||null;
     $("staff-admin-form-title").textContent=row?"スタッフ情報を編集":"新規スタッフ";
     $("staff-admin-name").value=row?.display_name||"";
-    $("staff-admin-email").value=row?.email||"";
+    $("staff-admin-email").value=(row?.email||"").replace(/@schritt\.local$/i, "");
     $("staff-admin-password").value="";
     $("staff-admin-password").required=!row;
     $("staff-admin-enabled").value=String(row?.enabled??true);
@@ -387,7 +397,7 @@
         title=document.createElement("b"),
         detail=document.createElement("small");
         title.textContent=m.display_name;
-        detail.textContent=m.email+" / "+(m.enabled?"有効":"停止")+(m.role==="admin"?" / 管理者":"");
+        detail.textContent=(m.email||"").replace(/@schritt\.local$/i, "")+" / "+(m.enabled?"有効":"停止")+(m.role==="admin"?" / 管理者":"");
         desc.append(title, detail);
         wrap.append(desc);
         if(m.role!=="admin"&&m.email!=="admin@schritt.local") {
@@ -457,6 +467,7 @@
       enabled:$("staff-admin-enabled").value==="true"
     };
     try {
+      payload.email = normalizeLoginId(payload.email);
       await adminCall(payload);
       selectStaff(null);
       adminStatus("保存しました。");
