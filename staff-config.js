@@ -6,8 +6,8 @@
 
 window.STAFF_CONFIG = {
   // SupabaseのプロジェクトURL
-  url: "",
+  url: "https://rqftkqwqqdkhndlcfwda.supabase.co",
 
   // 公開用APIキー
-  publishableKey: ""
+  publishableKey: "sb_publishable_IvS9NisB_WyQY1pcfN8iIw_WdQHPfTY"
 };
