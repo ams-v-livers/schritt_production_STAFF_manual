@@ -1,5 +1,8 @@
-/* しゅりプロ 運営資料室 / Git版 */
+/* しゅりプロ 運営ポータル / 認証後に共有資料を読み込む */
 
+// =====================================================
+// 01 / 対応プラットフォーム・業務分類 ▽
+// =====================================================
 const PLATFORMS = ["TikTok LIVE", "IRIAM", "ミラティブ", "共通"];
 
 const CATEGORIES = [
@@ -35,162 +38,9 @@ const CATEGORIES = [
   }
 ];
 
-const MANUAL_CONTENT = {
-  scout: `## 1. 候補者を確認する
-プロフィールURL、活動内容、希望PF、他事務所への所属状況を確認する。過去の連絡記録と照合し、重複送信を防ぐ。
-
-## 2. スカウトを送る
-承認済みの募集条件とDMテンプレートを使用する。未確認の報酬や特典を約束しない。送信日と返信状況を記録する。
-
-## 3. 面談を調整する
-活動希望・配信経験・稼働予定を確認し、面談方法と候補日時を案内する。
-
-## 4. 面談結果を記録する
-説明した条件、本人の希望、次の対応と担当者を記録する。
-
-## 既存資料で確認する項目
-募集基準／DM原稿／面談可能時間／面談質問／所属条件`,
-
-  invite: `## 1. 所属意思と条件を確認する
-本人の所属意思、登録するアカウント、他事務所との契約状況を確認する。条件説明と必要な契約手続きを完了させる。
-
-## 2. PF別の登録手順を確認する
-事務所向け管理画面・申請方法・必要情報を、最新の事務所向け資料で確認する。具体的な操作手順と画面例は、確認後にこの資料へ追加する。
-
-## 3. 招待・申請を実施する
-対象アカウントを再確認して手続きを行う。本人側の操作が必要な場合は、承認方法と期限を案内する。
-
-## 4. 完了を確認する
-管理画面の所属状態を確認する。登録完了日、担当者、連絡先を記録し、初配信の案内を送る。
-
-## 既存資料で確認する項目
-管理画面URL／権限／操作手順／必要情報／申請期限／招待エラー時の窓口`,
-
-  stream: `## 1. 配信環境を準備する
-通信環境、端末、充電、マイクと音量を確認する。配信に使用する画像・音楽・ゲームの利用条件を確認する。
-
-## 2. PFの設定を確認する
-プロフィール、配信タイトル、配信に必要な設定を確認する。配信要件と対応する方法は公式ヘルプを参照する。
-
-## 3. 初配信の内容を決める
-自己紹介、話題、配信開始時刻と終了予定を決める。SNSでの告知と担当者への共有を行う。
-
-## 4. 配信後に振り返る
-音声・画面の不具合、視聴者の反応、良かった点と次回改善する点をまとめる。
-
-## 既存資料で確認する項目
-初配信案内／機材設定／権利確認／配信ルール／配信要件`,
-
-  support: `## 1. 配信状況を確認する
-対象期間、配信時間、視聴状況などPFで取得できる数値を確認する。本人の目標と困りごとを聞く。
-
-## 2. 改善内容を決める
-配信時間帯、企画、視聴者対応など、次回取り組む内容を具体的に決める。
-
-## 3. トラブルを記録する
-発生日時、端末・アプリ、画面表示、再現手順を記録する。個人情報を含む画面は共有先を確認する。
-
-## 4. 必要な窓口へ相談する
-公式ヘルプと事務所向け窓口を確認し、対応状況と次回連絡予定を記録する。
-
-## 既存資料で確認する項目
-振り返りシート／数値の定義／問い合わせ窓口／違反通知の対応／緊急時の連絡先`,
-
-  event: `## 1. 開催情報を確認する
-公式のイベントページで、開催期間、参加条件、申請方法、特典と注意事項を確認する。
-
-## 2. 本人と参加方針を決める
-配信予定と目標を相談し、参加申請が必要な場合は期限までに対応する。
-
-## 3. 告知を準備する
-承認済みの画像と告知文を準備する。期間や条件を元のイベントページと照合する。
-
-## 4. 結果と後続対応を記録する
-結果、特典の受け取りに必要な手続き、提出期限を記録する。
-
-## 既存資料で確認する項目
-イベントページ／エントリー手順／告知テンプレート／特典受領の期限`,
-
-  leave: `## 1. 希望する手続きを確認する
-事務所からの退所、活動休止、PFのアカウント削除のどれを希望しているか確認する。事務所の退所とアカウント削除は別の手続きとして扱う。
-
-## 2. 契約と申請条件を確認する
-契約書、退所予告期間、未精算分、参加中イベント、使用素材の扱いを確認する。PFの解除手順と必要な期間は事務所向け資料に従う。
-
-## 3. 必要な手続きを実施する
-本人と合意した退所日を記録し、担当者が事務所・PFへの申請を行う。具体的な解除方法は確認済みの手順を追加する。
-
-## 4. 完了を連絡する
-所属解除の反映、最終精算、共有資料や連絡先の扱いを確認する。完了日と対応内容を記録する。
-
-## 既存資料で確認する項目
-契約書／退所受付の文面／所属解除手順／最終精算／素材利用／アカウント削除の公式案内`
-};
-
-const OFFICIAL_LINKS = {
-  "TikTok LIVE": [
-    {
-      title: "TikTok LIVE 公式ヘルプ",
-      url: "https://support.tiktok.com/ja/live-gifts-wallet/tiktok-live"
-    }
-  ],
-  IRIAM: [
-    {
-      title: "IRIAM 公式FAQ",
-      url: "https://support.iriam.com/hc/ja"
-    },
-    {
-      title: "イラスト配信準備ガイド",
-      url: "https://iriam.com/illustration-guide"
-    }
-  ],
-  "ミラティブ": [
-    {
-      title: "ミラティブ 公式FAQ",
-      url: "https://mirrativ.zendesk.com/hc/ja"
-    }
-  ]
-};
-
-const SITE_DATA = {
-  name: "しゅりプロ 運営資料室",
-  platforms: PLATFORMS,
-  categories: CATEGORIES,
-
-  documents: PLATFORMS.slice(0, 3).flatMap((platform, i) =>
-    CATEGORIES.map(c => ({
-      id: "guide-" + i + "-" + c.id,
-      title: platform + "｜" + c.title,
-      platform,
-      category: c.id,
-      kind: "manual",
-      status: "draft",
-      summary: c.description,
-      content:
-        "運営手順のたたき台です。事務所の現行ルールとPF向け資料を確認し、内容を更新してください。\n\n" +
-        MANUAL_CONTENT[c.id],
-      links: ["stream", "support"].includes(c.id) ? OFFICIAL_LINKS[platform] : [],
-      updatedAt: "2026-10-05T07:06:00.000Z",
-      attachments: []
-    }))
-  ).concat(
-    PLATFORMS.slice(0, 3).map((platform, i) => ({
-      id: "source-" + i,
-      title: platform + " 公式ヘルプ",
-      platform,
-      category: "support",
-      kind: "link",
-      status: "ready",
-      summary: "公式の操作案内・FAQを確認する",
-      content:
-        "公式ヘルプへの参照リンクです。事務所向けの所属条件や管理画面の操作は、別途事務所向け資料を登録してください。",
-      links: OFFICIAL_LINKS[platform],
-      updatedAt: "2026-10-05T07:06:00.000Z",
-      attachments: []
-    }))
-  )
-};
-
+// =====================================================
+// 02 / 資料管理の初期化 ▽
+// =====================================================
 function initOperationsSite(initialData) {
   "use strict";
 
@@ -218,10 +68,12 @@ function initOperationsSite(initialData) {
   let editAttachments = [];
   let imageSelection = [0, 0];
   let removeId = null;
-  let dirty = false;
   let uploadBusy = false;
   let toastTimer;
 
+  // =====================================================
+  // 03 / 共通処理・安全なURLの判定 ▽
+  // =====================================================
   const esc = value => String(value ?? "").replace(/[&<>"']/g, character => ({
     "&": "&amp;",
     "<": "&lt;",
@@ -256,6 +108,7 @@ function initOperationsSite(initialData) {
     const raw = String(value || "").trim();
 
     if (!raw || /[\u0000-\u001f\u007f]/.test(raw)) return "";
+    if (raw.startsWith("staff-file:")) return window.staffPortal.resolveFile(raw,mode);
 
     if (
       mode === "image" &&
@@ -290,6 +143,9 @@ function initOperationsSite(initialData) {
     return "";
   };
 
+  // =====================================================
+  // 04 / ページ遷移・ルーティング ▽
+  // =====================================================
   function listHref(pf = "all", cat = "all", kind = "all") {
     const params = new URLSearchParams();
 
@@ -302,6 +158,7 @@ function initOperationsSite(initialData) {
 
   function route() {
     const hash = location.hash || "#library";
+    if (hash === "#tools/booth") return {type:"tool", id:"booth"};
 
     if (hash.startsWith("#doc/")) {
       try {
@@ -340,13 +197,6 @@ function initOperationsSite(initialData) {
     }, 5500);
   }
 
-  function markChanged() {
-    dirty = true;
-    $("changes-banner").hidden = false;
-    $("changes-text").textContent =
-      "編集中の変更があります。script.jsを書き出して、Gitの同名ファイルを差し替えてください。";
-  }
-
   function statusBadge(documentData) {
     const isDraft = documentData.status === "draft";
     const label = isDraft
@@ -360,6 +210,9 @@ function initOperationsSite(initialData) {
     return `<span class="pf-tag ${classNames[platform] || "common"}">${esc(platform)}</span>`;
   }
 
+  // =====================================================
+  // 05 / サイドメニュー ▽
+  // =====================================================
   function renderNav(currentRoute) {
     const currentDocument = currentRoute.type === "doc"
       ? data.documents.find(documentData => documentData.id === currentRoute.id)
@@ -375,6 +228,10 @@ function initOperationsSite(initialData) {
     ];
 
     $("navigation").innerHTML = `
+      <p class="nav-title">業務ツール</p>
+      <a class="nav-link ${currentRoute.type === "tool" ? "active" : ""}" href="#tools/booth">
+        ${icon("grid")}<span>BOOTH収益計算</span>
+      </a>
       <p class="nav-title">資料を探す</p>
       ${navItems.map(item => {
         const active = currentRoute.type === "list" &&
@@ -402,6 +259,9 @@ function initOperationsSite(initialData) {
     `;
   }
 
+  // =====================================================
+  // 06 / 資料一覧の表示 ▽
+  // =====================================================
   function renderLibrary(currentRoute) {
     lastListHash = listHref(currentRoute.pf, currentRoute.cat, currentRoute.kind);
 
@@ -571,6 +431,9 @@ function initOperationsSite(initialData) {
     `;
   }
 
+  // =====================================================
+  // 07 / 資料本文・画像・リンクの表示 ▽
+  // =====================================================
   function richText(text) {
     return esc(text).replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
   }
@@ -687,6 +550,9 @@ function initOperationsSite(initialData) {
       </a>`;
   }
 
+  // =====================================================
+  // 08 / 資料詳細画面 ▽
+  // =====================================================
   function renderDocument(currentRoute) {
     const documentData = data.documents.find(item => item.id === currentRoute.id);
 
@@ -697,7 +563,7 @@ function initOperationsSite(initialData) {
         <div class="page">
           <div class="empty-state">
             <h1>資料が見つかりません</h1>
-            <p>資料が削除されたか、編集後のscript.jsが未反映の可能性があります。</p>
+            <p>資料が削除されたか、アクセスできない可能性があります。</p>
             <a class="button secondary" href="#library">資料一覧へ戻る</a>
           </div>
         </div>`;
@@ -824,6 +690,9 @@ function initOperationsSite(initialData) {
     `;
   }
 
+  // =====================================================
+  // 09 / 画面の切替・業務ツール ▽
+  // =====================================================
   function render(focus = false) {
     if (location.hash === "#main") {
       main.focus();
@@ -833,8 +702,18 @@ function initOperationsSite(initialData) {
     const currentRoute = route();
     renderNav(currentRoute);
 
-    if (currentRoute.type === "doc") renderDocument(currentRoute);
-    else renderLibrary(currentRoute);
+    if (currentRoute.type === "tool") {
+      document.title = "BOOTH収益計算 | しゅりプロ";
+      $("header-context").textContent = "業務ツール";
+      main.innerHTML = '<div class="page"><h1>BOOTH / グッズ販売・収益計算</h1><iframe id="booth-frame" title="BOOTH収益計算" sandbox="allow-scripts allow-modals" referrerpolicy="no-referrer"></iframe></div>';
+      window.staffPortal.calculator($("booth-frame"));
+    } else if (currentRoute.type === "doc") {
+      main.textContent = "資料を読み込んでいます…";
+      const doc = data.documents.find(d => d.id === currentRoute.id);
+      Promise.resolve(doc && window.staffPortal.prepareDocument(doc)).then(() => {
+        if (route().type === "doc" && route().id === currentRoute.id) renderDocument(currentRoute);
+      });
+    } else renderLibrary(currentRoute);
 
     if (focus) {
       window.scrollTo({ top: 0, behavior: "instant" });
@@ -888,6 +767,9 @@ function initOperationsSite(initialData) {
     render(true);
   });
 
+  // =====================================================
+  // 10 / 資料編集フォーム ▽
+  // =====================================================
   function renderEditorLinks() {
     $("editor-links").innerHTML = editLinks.map((link, index) => `
       <div class="link-input-row" data-link-index="${index}">
@@ -1018,6 +900,9 @@ function initOperationsSite(initialData) {
     if (uploadBusy) event.preventDefault();
   });
 
+  // =====================================================
+  // 11 / 画像・ファイルの登録 ▽
+  // =====================================================
   function setUploadBusy(on) {
     uploadBusy = on;
     $("apply-edit").disabled = on;
@@ -1187,7 +1072,10 @@ function initOperationsSite(initialData) {
     }
   });
 
-  $("editor-form").addEventListener("submit", event => {
+  // =====================================================
+  // 12 / 資料の保存 ▽
+  // =====================================================
+  $("editor-form").addEventListener("submit", async event => {
     event.preventDefault();
     if (uploadBusy) return;
 
@@ -1224,52 +1112,25 @@ function initOperationsSite(initialData) {
       updatedAt: new Date().toISOString()
     };
 
-    const index = data.documents.findIndex(item => item.id === documentData.id);
-
-    if (index >= 0) data.documents[index] = documentData;
-    else data.documents.push(documentData);
-
-    closeDialog(editor);
-    markChanged();
-    navigate("#doc/" + encodeURIComponent(documentData.id));
-    toast("編集を反映しました。script.jsを書き出して差し替えてください。");
+    setUploadBusy(true);
+    try {
+      const saved = await window.staffPortal.saveDocument(documentData);
+      const index = data.documents.findIndex(item => item.id === saved.id);
+      if (index >= 0) data.documents[index] = saved;
+      else data.documents.push(saved);
+      closeDialog(editor);
+      navigate("#doc/" + encodeURIComponent(saved.id));
+      toast("共有資料を保存しました。");
+    } catch (error) {
+      editorError(error.message);
+    } finally {
+      setUploadBusy(false);
+    }
   });
 
-  function exportScript() {
-    const source =
-      "/* しゅりプロ 運営資料室 / Git版\n" +
-      " * このファイルに資料・画像・リンクのデータが保存されています。\n" +
-      " * 本文の画像：![説明](./images/example.png)\n" +
-      " * 編集後はこのファイルを書き出してGitの同名ファイルを差し替えてください。\n" +
-      " */\nconst SITE_DATA = " +
-      JSON.stringify(data, null, 2) +
-      ";\n\n" +
-      initOperationsSite.toString() +
-      "\n\ninitOperationsSite(SITE_DATA);\n";
-
-    const blob = new Blob([source], {
-      type: "text/javascript;charset=utf-8"
-    });
-
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement("a");
-
-    anchor.href = url;
-    anchor.download = "script.js";
-    document.body.append(anchor);
-    anchor.click();
-    anchor.remove();
-
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-
-    dirty = false;
-    $("changes-banner").hidden = false;
-    $("changes-text").textContent =
-      "script.jsを書き出しました。Gitの同名ファイルを差し替えると、編集内容が反映されます。";
-
-    toast("script.jsをダウンロードしました。");
-  }
-
+  // =====================================================
+  // 13 / 操作ボタン・画像表示・削除 ▽
+  // =====================================================
   document.addEventListener("click", event => {
     const target = event.target.closest("[data-action]");
     if (!target) return;
@@ -1279,7 +1140,7 @@ function initOperationsSite(initialData) {
     if (action === "add") startEditor();
     if (action === "add-link") startEditor(null, "link");
     if (action === "edit") startEditor(target.dataset.id);
-    if (action === "export") exportScript();
+
 
     if (action === "zoom") {
       const src = safeUrl(target.dataset.src, "image");
@@ -1325,15 +1186,22 @@ function initOperationsSite(initialData) {
     closeDialog($("delete-dialog"));
   });
 
-  $("delete-confirm").addEventListener("click", () => {
-    data.documents = data.documents.filter(item => item.id !== removeId);
-
-    closeDialog($("delete-dialog"));
-    removeId = null;
-
-    markChanged();
-    navigate(lastListHash);
-    toast("一覧から削除しました。script.jsを書き出して差し替えてください。");
+  $("delete-confirm").addEventListener("click", async () => {
+    if (!removeId) return;
+    const button = $("delete-confirm");
+    button.disabled = true;
+    try {
+      await window.staffPortal.deleteDocument(removeId);
+      data.documents = data.documents.filter(item => item.id !== removeId);
+      closeDialog($("delete-dialog"));
+      removeId = null;
+      navigate(lastListHash);
+      toast("共有資料を削除しました。");
+    } catch(error) {
+      toast(error.message);
+    } finally {
+      button.disabled = false;
+    }
   });
 
   main.addEventListener("error", event => {
@@ -1352,14 +1220,8 @@ function initOperationsSite(initialData) {
     `;
   }, true);
 
-  window.addEventListener("beforeunload", event => {
-    if (dirty) {
-      event.preventDefault();
-      event.returnValue = "";
-    }
-  });
 
   render();
 }
 
-initOperationsSite(SITE_DATA);
+window.initStaffLibrary = documents => initOperationsSite({name:"しゅりプロ 運営ポータル",platforms:PLATFORMS,categories:CATEGORIES,documents});

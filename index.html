@@ -1,17 +1,52 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+  <!-- =====================================================
+       01 / 基本情報・ページタイトル ▽
+  ====================================================== -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="しゅりっとプロダクションのPF別運営資料。スカウト・招待・配信・退所の手順と既存資料をまとめます。">
   <title>しゅりプロ | 運営資料室</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ee6328'/%3E%3Cpath d='M7 9h7l2 2 2-2h7v15h-7l-2 1-2-1H7z' fill='white'/%3E%3C/svg%3E">
+  <!-- =====================================================
+       02 / スタイル・読み込みファイル ▽
+  ====================================================== -->
   <link rel="stylesheet" href="./style.css">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <script src="./staff-config.js" defer></script>
+  <script src="./booth-tool.js" defer></script>
   <script src="./script.js" defer></script>
+  <script src="./portal.js" defer></script>
 </head>
 <body>
+  <!-- =====================================================
+       03 / ログイン画面 ▽
+  ====================================================== -->
+  <section id="auth-view" class="auth-view">
+    <form id="auth-form" class="auth-card">
+      <span class="eyebrow">SCHRITT PRODUCTION / STAFF ONLY</span>
+      <h1>運営ポータル</h1>
+      <p>登録済みスタッフのアカウントでログインしてください。</p>
+      <label>ログインID
+        <input id="auth-email" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="80" placeholder="例：admin" required>
+        <small>実際のメールアドレスは不要です。</small>
+      </label>
+      <label>パスワード<input id="auth-password" type="password" autocomplete="current-password" required></label>
+      <button id="auth-submit" class="button primary" type="submit">ログイン</button>
+      <p id="auth-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+  <!-- =====================================================
+       04 / 認証後の運営ポータル ▽
+  ====================================================== -->
+  <div id="staff-shell" hidden>
   <a class="skip-link" href="#main">本文へ移動</a>
 
+  <!-- =====================================================
+       05 / 共通アイコン ▽
+  ====================================================== -->
   <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="ico-book" viewBox="0 0 24 24">
       <path d="M12 5v15M3 4h5c2 0 4 1 4 3 0-2 2-3 4-3h5v15h-5c-2 0-4 1-4 2 0-1-2-2-4-2H3z"/>
@@ -58,12 +93,15 @@
 
   <div class="mobile-shade" id="mobile-shade" hidden></div>
 
+  <!-- =====================================================
+       06 / サイドメニュー ▽
+  ====================================================== -->
   <aside class="sidebar" id="sidebar" aria-label="資料のナビゲーション">
     <a class="brand" href="#library">
       <span class="brand-mark">
         <svg class="icon" aria-hidden="true"><use href="#ico-book"></use></svg>
       </span>
-      <span><b>しゅりプロ</b><small>運営資料室</small></span>
+      <span><b>しゅりプロ</b><small>運営ポータル</small></span>
     </a>
 
     <button class="mobile-nav-close icon-button" id="nav-close" aria-label="メニューを閉じる">
@@ -84,6 +122,9 @@
     <div class="sidebar-footer">しゅりっとプロダクション</div>
   </aside>
 
+  <!-- =====================================================
+       07 / メイン画面・テーマ設定 ▽
+  ====================================================== -->
   <div class="workspace">
     <header class="topbar">
       <div class="topbar-left">
@@ -95,15 +136,17 @@
         <span id="header-context"></span>
       </div>
 
-      <button class="button small secondary" data-action="export">
-        <svg class="icon" aria-hidden="true"><use href="#ico-download"></use></svg>
-        script.jsを書き出す
-      </button>
+      <div class="staff-controls">
+        <span id="staff-name"></span>
+        <button id="staff-admin-open" type="button" class="button small secondary" hidden>スタッフ管理</button>
+        <label>表示モード<select id="staff-theme"><option value="system">端末設定</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label>
+        <button id="staff-logout" type="button" class="button small secondary">ログアウト</button>
+      </div>
     </header>
 
     <div class="changes-banner" id="changes-banner" role="status" hidden>
       <span id="changes-text"></span>
-      <button data-action="export">script.jsを書き出す</button>
+      
     </div>
 
     <main id="main" tabindex="-1">
@@ -118,6 +161,9 @@
     </footer>
   </div>
 
+  <!-- =====================================================
+       08 / 資料の登録・編集 ▽
+  ====================================================== -->
   <dialog id="editor" class="editor-dialog"
     aria-labelledby="editor-title" aria-describedby="editor-help">
 
@@ -129,7 +175,7 @@
     </div>
 
     <p id="editor-help" class="editor-help">
-      編集は画面に一時反映されます。完了後にscript.jsを書き出し、Gitの同名ファイルを差し替えてください。
+      保存すると共有データベースに反映されます。
     </p>
 
     <form id="editor-form">
@@ -222,7 +268,7 @@
 
         <p class="field-help">
           画像は1枚5MB、添付ファイルは1件10MBまで。
-          選択したデータは書き出すscript.jsに含まれます。
+          選択したデータは非公開ストレージに保存されます。
         </p>
       </section>
 
@@ -230,11 +276,14 @@
 
       <div class="dialog-actions">
         <button type="button" class="button secondary" id="editor-cancel">キャンセル</button>
-        <button type="submit" class="button primary" id="apply-edit">編集を反映</button>
+        <button type="submit" class="button primary" id="apply-edit">保存する</button>
       </div>
     </form>
   </dialog>
 
+  <!-- =====================================================
+       09 / 画像の拡大表示 ▽
+  ====================================================== -->
   <dialog id="image-viewer" class="image-viewer" aria-labelledby="image-title">
     <div class="image-viewer-top">
       <h2 id="image-title">画像の拡大表示</h2>
@@ -244,6 +293,9 @@
     <p id="image-caption"></p>
   </dialog>
 
+  <!-- =====================================================
+       10 / 画像URLの登録 ▽
+  ====================================================== -->
   <dialog id="image-url-dialog" class="url-dialog" aria-labelledby="image-url-title">
     <form id="image-url-form">
       <h2 id="image-url-title">本文に画像を挿入</h2>
@@ -260,7 +312,7 @@
       </label>
 
       <p class="field-help">
-        Gitに置いた画像は ./images/ファイル名.png のように指定できます。
+        機密画像には公開URLではなくファイルアップロードを使用してください。
       </p>
 
       <p id="image-url-error" class="form-error" role="alert" hidden></p>
@@ -272,11 +324,14 @@
     </form>
   </dialog>
 
+  <!-- =====================================================
+       11 / 資料削除の確認 ▽
+  ====================================================== -->
   <dialog id="delete-dialog" class="url-dialog" aria-labelledby="delete-title">
     <h2 id="delete-title">資料を削除しますか？</h2>
     <p id="delete-description"></p>
     <p class="field-help">
-      この編集内容をscript.jsに書き出すと、資料一覧から削除されます。
+      削除すると共有資料一覧から削除されます。
       外部の元資料は削除されません。
     </p>
 
@@ -286,6 +341,28 @@
     </div>
   </dialog>
 
+  <!-- =====================================================
+       12 / スタッフアカウント管理 ▽
+  ====================================================== -->
+  <dialog id="staff-admin-dialog" class="editor-dialog" aria-labelledby="staff-admin-title">
+  <div class="dialog-top"><h2 id="staff-admin-title">スタッフアカウント管理</h2><button type="button" class="button small secondary" id="staff-admin-close">閉じる</button></div>
+  <p class="field-help">一般スタッフの新規登録・編集・利用停止ができます。管理者アカウントはここでは変更できません。</p>
+  <div id="staff-admin-list"></div>
+  <form id="staff-admin-form">
+    <h3 id="staff-admin-form-title">新規スタッフ</h3>
+    <label>表示名<input id="staff-admin-name" required maxlength="100"></label>
+    <label>ログインID
+      <input id="staff-admin-email" type="text" autocapitalize="none" spellcheck="false" placeholder="例：staff01" required maxlength="80">
+      <small>英数字・ピリオド・ハイフン・アンダースコア。@schritt.local は自動で付きます。</small>
+    </label>
+    <label>パスワード<input id="staff-admin-password" type="password" autocomplete="new-password" minlength="12" maxlength="128"></label>
+    <p class="field-help">英字・数字を含む12文字以上。編集時は空欄で現状維持。</p>
+    <label>利用状態<select id="staff-admin-enabled"><option value="true">有効</option><option value="false">停止</option></select></label>
+    <p id="staff-admin-status" role="status" aria-live="polite"></p>
+    <div class="dialog-actions"><button type="button" id="staff-admin-new" class="button secondary">新規登録に切替</button><button id="staff-admin-save" type="submit" class="button primary">保存</button></div>
+  </form>
+</dialog>
   <div class="toast" id="toast" role="status" hidden></div>
+  </div>
 </body>
 </html>
